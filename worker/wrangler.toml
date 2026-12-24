@@ -1,7 +1,7 @@
-name = "malpuli-proxy"
+﻿name = "malpuli-proxy"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 
 [vars]
 # GitHub Pages 출처 (경로·끝 / 없이)
-ALLOWED_ORIGIN = "https://sungbongoh.github.io"
+ALLOWED_ORIGIN = "https://longinthegales.github.io"

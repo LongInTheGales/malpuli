@@ -54,7 +54,7 @@
 <div class="wrap">
 
   <header>
-    <span class="badge">서비스 준비 중</span>
+    <span class="badge">우리말샘 오픈 API 활용</span>
     <h1>낱말풀이</h1>
     <p class="lead">궁금한 우리말을 검색하면 뜻풀이와 용례를 보여 주는 개인 국어사전 검색 서비스입니다.</p>
 
@@ -62,7 +62,7 @@
       <input type="search" id="q" maxlength="30" placeholder="찾을 낱말을 입력하세요 (예: 윤슬)" aria-label="낱말 검색" disabled>
       <button type="submit" id="go" disabled>검색</button>
     </form>
-    <p class="hint" id="hint">검색 기능은 오픈 API 사용 승인 후 제공될 예정입니다.</p>
+    <p class="hint" id="hint">검색 기능을 불러오는 중입니다.</p>
     <div id="results"></div>
   </header>
 
@@ -108,7 +108,7 @@
 </div>
 <script>
   // 중계 서버(Cloudflare Worker) 주소. API 키는 이 페이지에 없습니다.
-  const PROXY_URL = "";
+  const PROXY_URL = "https://malpuli-proxy.obbbbong.workers.dev/";
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

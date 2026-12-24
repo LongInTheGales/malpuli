@@ -29,11 +29,14 @@ export default {
     url.searchParams.set("req_type", "json");
     url.searchParams.set("num", "10");
 
-    const res = await fetch(url, { cf: { cacheTtl: 86400, cacheEverything: true } });
+    const res = await fetch(url, { cf: { cacheTtlByStatus: { "200-299": 86400, "300-599": 0 }, cacheEverything: true } });
     if (!res.ok) return json({ error: "upstream", status: res.status }, 502, cors);
 
+    const text = await res.text();
     let data;
-    try { data = await res.json(); } catch { return json({ error: "upstream-format" }, 502, cors); }
+    try { data = JSON.parse(text); } catch {
+      return json({ error: "upstream-format" }, 502, cors);
+    }
 
     // 필요한 항목만 골라 돌려줍니다 (용례·멀티미디어 제외).
     const items = [].concat(data?.channel?.item || []).map((it) => ({
